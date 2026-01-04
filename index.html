@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新制多益閱讀測驗 - 離線版</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 開始畫面 -->
+    <div id="start-screen" class="screen active">
+        <div class="container">
+            <h1>新制多益閱讀測驗</h1>
+            <p class="subtitle">離線版練習系統</p>
+            <button id="start-btn" class="btn btn-primary">開始測驗</button>
+            <div id="resume-info" class="resume-info" style="display: none;">
+                <p>偵測到未完成的測驗</p>
+                <button id="resume-btn" class="btn btn-secondary">繼續測驗</button>
+                <button id="restart-btn" class="btn btn-outline">重新開始</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 作答畫面 -->
+    <div id="quiz-screen" class="screen">
+        <div class="container">
+            <!-- 進度條 -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="question-header">
+                <span class="question-number" id="question-number">1 / 20</span>
+                <span class="question-type" id="question-type">文法題</span>
+                <button id="submit-early-btn" class="btn btn-warning">直接交卷</button>
+            </div>
+
+            <!-- 文法題顯示區域 -->
+            <div id="grammar-question" class="question-container">
+                <div class="question-text" id="grammar-question-text"></div>
+                <div class="options-container" id="grammar-options"></div>
+            </div>
+
+            <!-- 段落填空題顯示區域 -->
+            <div id="cloze-question" class="question-container" style="display: none;">
+                <div class="passage-text" id="cloze-passage"></div>
+                <div class="options-container" id="cloze-options"></div>
+            </div>
+
+            <!-- 閱讀測驗顯示區域 -->
+            <div id="reading-question" class="question-container" style="display: none;">
+                <div id="reading-passages-container"></div>
+                <div class="question-text" id="reading-question-text"></div>
+                <div class="options-container" id="reading-options"></div>
+            </div>
+
+            <!-- 導航按鈕 -->
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="btn btn-outline">上一題</button>
+                <button id="next-btn" class="btn btn-primary">下一題</button>
+                <button id="submit-btn" class="btn btn-success" style="display: none;">交卷</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 完成畫面 -->
+    <div id="result-screen" class="screen">
+        <div class="container">
+            <h2>測驗完成</h2>
+            <div class="score-summary">
+                <div class="score-card">
+                    <div class="score-label">總分</div>
+                    <div class="score-value" id="total-score">0</div>
+                    <div class="score-total">/ <span id="total-questions">0</span></div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">正確題數</div>
+                    <div class="score-value correct" id="correct-count">0</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-label">錯誤題數</div>
+                    <div class="score-value incorrect" id="incorrect-count">0</div>
+                </div>
+            </div>
+
+            <!-- 詳解列表 -->
+            <div class="explanations-section">
+                <h3>題目詳解</h3>
+                <div id="explanations-list"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button id="restart-quiz-btn" class="btn btn-primary">重新測驗</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
+
